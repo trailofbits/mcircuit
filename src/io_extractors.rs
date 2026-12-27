@@ -1,8 +1,6 @@
 use crate::{CombineOperation, Operation, WireValue};
-/**
-Defines iterators for getting the inputs and outputs of a gate. Works for both CombineOperation and Operation
-*/
 
+/// Iterates over the input wires of a gate.
 pub struct InputIterator<'a, T> {
     op: &'a T,
     index: usize,
@@ -14,6 +12,7 @@ impl<'a, T> InputIterator<'a, T> {
     }
 }
 
+/// Iterates over the output wires of a gate.
 pub struct OutputIterator<'a, T> {
     op: &'a T,
     index: usize,

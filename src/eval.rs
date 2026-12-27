@@ -164,14 +164,14 @@ impl VcdDumper {
                                 // We add a subscope entry and then chase it to the next scope.
                                 bool_scopes
                                     .entry(current_scope.into())
-                                    .or_insert_with(HashSet::new)
+                                    .or_default()
                                     .insert(ScopeEntry::SubScope(t.into()));
                                 current_scope = t;
                             } else {
                                 // When we get to the final entry, we add this wire to the current scope.
                                 bool_scopes
                                     .entry(current_scope.into())
-                                    .or_insert_with(HashSet::new)
+                                    .or_default()
                                     .insert(ScopeEntry::Terminal((t.into(), wire)));
                             }
                         }
@@ -194,13 +194,13 @@ impl VcdDumper {
                                 // If this is an intermediate scope
                                 arith_scopes
                                     .entry(current_scope.into())
-                                    .or_insert_with(HashSet::new)
+                                    .or_default()
                                     .insert(ScopeEntry::SubScope(t.into()));
                                 current_scope = t;
                             } else {
                                 arith_scopes
                                     .entry(current_scope.into())
-                                    .or_insert_with(HashSet::new)
+                                    .or_default()
                                     .insert(ScopeEntry::Terminal((t.into(), wire)));
                             }
                         }
@@ -223,13 +223,13 @@ impl VcdDumper {
                             // If this is an intermediate scope
                             arith_scopes
                                 .entry(current_scope.into())
-                                .or_insert_with(HashSet::new)
+                                .or_default()
                                 .insert(ScopeEntry::SubScope(t.into()));
                             current_scope = t;
                         } else {
                             arith_scopes
                                 .entry(current_scope.into())
-                                .or_insert_with(HashSet::new)
+                                .or_default()
                                 .insert(ScopeEntry::Terminal((t.into(), *dst)));
                         }
                     }
@@ -250,13 +250,13 @@ impl VcdDumper {
                                 // If this is an intermediate scope
                                 bool_scopes
                                     .entry(current_scope.into())
-                                    .or_insert_with(HashSet::new)
+                                    .or_default()
                                     .insert(ScopeEntry::SubScope(t.into()));
                                 current_scope = t;
                             } else {
                                 bool_scopes
                                     .entry(current_scope.into())
-                                    .or_insert_with(HashSet::new)
+                                    .or_default()
                                     .insert(ScopeEntry::Terminal((t.into(), wire)));
                             }
                         }
