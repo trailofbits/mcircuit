@@ -394,7 +394,8 @@ where
                 Some(self.constant_from_str("$true")),
             ));
 
-            for line in reader.unwrap().lines().flatten() {
+            for line in reader.unwrap().lines() {
+                let line = line.expect("failed to read BLIF input");
                 let mut line: VecDeque<&str> = line.trim().split(' ').collect();
                 let cmd = line.pop_front().unwrap();
                 match cmd {
@@ -582,6 +583,19 @@ mod tests {
     use crate::parsers::blif::{
         get_base_name_and_width, parse_gate, parse_io, parse_subcircuit, split_wire_id,
     };
+
+    #[cfg(unix)]
+    #[test]
+    #[should_panic(expected = "failed to read BLIF input")]
+    fn fails_on_read_error() {
+        use crate::parsers::{blif::BlifParser, Parse};
+        use std::fs::File;
+        use std::io::BufReader;
+
+        // Opening a directory succeeds on Unix, but reading from it fails.
+        let reader = BufReader::new(File::open(".").unwrap());
+        BlifParser::<bool>::new(reader).next();
+    }
 
     #[test]
     fn test_gate_parsing() {

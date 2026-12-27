@@ -1,5 +1,5 @@
 use std::collections::HashSet;
-use std::io::{Error, ErrorKind, Result, Write};
+use std::io::{Error, Result, Write};
 
 use crate::exporters::Export;
 use crate::io_extractors::{InputIterator, OutputIterator};
@@ -13,10 +13,7 @@ impl Export<bool> for BristolFashion {
             Operation::Input(w) => {
                 writeln!(sink, "0 1 {} INPUT", w)
             }
-            Operation::Random(_) => Err(Error::new(
-                ErrorKind::Other,
-                "can't use random gates in Bristol",
-            )),
+            Operation::Random(_) => Err(Error::other("can't use random gates in Bristol")),
             Operation::Add(o, l, r) => {
                 writeln!(sink, "2 1 {} {} {} XOR", l, r, o)
             }
@@ -103,10 +100,7 @@ impl Export<bool> for BristolFashion {
             sink,
             "{} {}",
             witness.len(),
-            std::iter::repeat("1")
-                .take(witness.len())
-                .collect::<Vec<_>>()
-                .join(" ")
+            vec!["1"; witness.len()].join(" ")
         )?;
 
         // {nov} {no_1,...,no_nov}
@@ -115,10 +109,7 @@ impl Export<bool> for BristolFashion {
             sink,
             "{} {}",
             output_count,
-            std::iter::repeat("1")
-                .take(output_count)
-                .collect::<Vec<_>>()
-                .join(" ")
+            vec!["1"; output_count].join(" ")
         )?;
 
         let mut wit_iter = witness.iter();
@@ -130,7 +121,7 @@ impl Export<bool> for BristolFashion {
                         *o,
                         *wit_iter
                             .next()
-                            .ok_or_else(|| Error::new(ErrorKind::Other, "witness too short"))?,
+                            .ok_or_else(|| Error::other("witness too short"))?,
                     ),
                     sink,
                 )?,

@@ -1,6 +1,6 @@
 //! Export functionality for SIEVE IRs.
 
-use std::io::{Error, ErrorKind, Result, Write};
+use std::io::{Error, Result, Write};
 
 use crate::exporters::Export;
 use crate::Operation;
@@ -15,10 +15,7 @@ impl Export<bool> for IR1 {
             }
             Operation::Random(_) => {
                 // TODO(ww): Is this true?
-                Err(Error::new(
-                    ErrorKind::Other,
-                    "can't use random gates in IR1",
-                ))
+                Err(Error::other("can't use random gates in IR1"))
             }
             Operation::Add(o, l, r) => {
                 writeln!(sink, "${} <- @xor(${}, ${});", o, l, r)
